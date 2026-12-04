@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-Habit Tracker 0.1.0 | Desk & Bench
+Habit Tracker 0.1.1 | Desk & Bench
 
 MIT License
 
@@ -149,7 +149,7 @@ form label{display:grid;gap:5px;margin-top:12px}input{border:1px solid var(--lin
 <div class="bar"><label>Calendar year <select id="year"></select></label><span id="count"></span></div>
 <p id="status" role="status"></p>
 <section id="cards" aria-label="Habits"></section>
-<footer><small>Made by <a href="https://github.com/ugurlab">ugurlab</a> � <a href="https://ugurlab.github.io/desk-and-bench/">Desk &amp; Bench</a></small></footer>
+<footer><small>Made by <a href="https://github.com/ugurlab">ugurlab</a> · <a href="https://ugurlab.github.io/desk-and-bench/">Desk &amp; Bench</a></small></footer>
 </main>
 <dialog id="habit" aria-labelledby="habit-title">
 <form id="habit-form"><h2 id="habit-title"></h2>
@@ -242,7 +242,7 @@ form.onsubmit = event => {
   }
 };
 function levelName(habit, level) {
-  return level ? ['Level ' + level, habit.labels[level-1]].filter(Boolean).join(' � ') : 'No entry';
+  return level ? ['Level ' + level, habit.labels[level-1]].filter(Boolean).join(' · ') : 'No entry';
 }
 function editDay(habit, date, cell) {
   const iso = dateKey(date);
@@ -264,7 +264,7 @@ function editDay(habit, date, cell) {
         updated.closest('.scroll').scrollLeft = scroll;
         updated.focus({preventScroll:true});
       } else {
-        byId('entry-date').textContent = dateLabel.format(date) + ' � Could not save.';
+        byId('entry-date').textContent = dateLabel.format(date) + ' · Could not save.';
       }
     });
     option.prepend(swatch(level));
@@ -299,7 +299,7 @@ function calendar(habit, selectedYear) {
     const cell = button('', () => editDay(habit, day, cell), iso===todayKey ? 'cell today' : 'cell');
     cell.id = habit.id + '-' + iso;
     cell.dataset.level = level;
-    cell.title = dateLabel.format(day) + ' � ' + levelName(habit, level);
+    cell.title = dateLabel.format(day) + ' · ' + levelName(habit, level);
     cell.setAttribute('aria-label', cell.title);
     grid.append(cell);
   }
@@ -309,12 +309,12 @@ function calendar(habit, selectedYear) {
 }
 function render() {
   const selectedYear = Number(year.value);
-  byId('count').textContent = habits.length + ' habits';
+  byId('count').textContent = habits.length + (habits.length === 1 ? ' habit' : ' habits');
   cards.replaceChildren();
   if (!habits.length) {
     const empty = el('div', 'empty');
     empty.append(el('h2', '', 'Add your first habit'),
-      el('p', '', 'Okuma, y�r�y�� veya takip etmek istedi�in ba�ka bir habitsla ba�la.'),
+      el('p', '', 'Start with reading, walking or another habit you want to track.'),
       button('Add habit', () => editHabit(), 'primary'));
     cards.append(empty);
   }
@@ -322,11 +322,11 @@ function render() {
     const card = el('article', 'card');
     const head = el('div', 'cardhead');
     const actions = el('div', 'actions');
-    actions.append(button('Bug�n� kaydet', () => {
+    actions.append(button('Log today', () => {
       year.value = currentYear;
       if (!document.getElementById(habit.id + '-' + todayKey)) render();
       document.getElementById(habit.id + '-' + todayKey).click();
-    }), button('D�zenle', () => editHabit(habit)));
+    }), button('Edit', () => editHabit(habit)));
     head.append(el('h2', '', habit.name), actions);
     const foot = el('div', 'foot');
     const legend = el('div', 'legend');
